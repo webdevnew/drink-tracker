@@ -11,6 +11,19 @@ const drinks = {
 
 const days = document.querySelectorAll(".day");
 
+// Highlight current day
+const currentDay = new Date().toLocaleDateString("en-GB", {
+    weekday: "long"
+});
+
+days.forEach(day => {
+    const dayName = day.querySelector(".day-info h2")?.textContent;
+
+    if (dayName === currentDay) {
+        day.classList.add("active");
+    }
+});
+
 let weekTotal = 0;
 
 days.forEach(day => {
