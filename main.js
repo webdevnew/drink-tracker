@@ -11,28 +11,33 @@ const drinks = {
 
 const days = document.querySelectorAll(".day");
 
-// Highlight current day
-const currentDay = new Date().toLocaleDateString("en-GB", {
-    weekday: "long"
-});
-
-days.forEach(day => {
-    const dayName = day.querySelector(".day-info h2")?.textContent;
-
-    if (dayName === currentDay) {
-        day.classList.add("active");
-    }
-});
-
 let weekTotal = 0;
 
+// Get current weekday
+const currentDay = new Intl.DateTimeFormat("en-GB", {
+    weekday: "long"
+}).format(new Date());
+
+// Loop through each day
 days.forEach(day => {
 
-    // Skip the predictions section
+    // Skip predictions section
     if (day.querySelector(".week-total")) return;
+
+    // Check if this is the current day
+    const dayHeading = day.querySelector(".day-info h2");
+
+    if (dayHeading) {
+        const dayName = dayHeading.textContent.trim();
+
+        if (dayName.toLowerCase() === currentDay.toLowerCase()) {
+            day.classList.add("active");
+        }
+    }
 
     let total = 0;
 
+    // Find drinks for this day
     const drinkElements = day.querySelectorAll(".day-info p");
 
     drinkElements.forEach(element => {
@@ -42,10 +47,7 @@ days.forEach(day => {
         );
 
         if (drinkClass) {
-            const drinkName = drinks[drinkClass];
-
-            element.textContent = `1x ${drinkName}`;
-
+            element.textContent = `1x ${drinks[drinkClass]}`;
             total++;
         }
     });
@@ -57,12 +59,12 @@ days.forEach(day => {
         totalElement.textContent = total;
     }
 
-    // Add daily total to weekly total
+    // Add to weekly total
     weekTotal += total;
 
 });
 
-// Update week total
+// Update weekly total
 const weekTotalElement = document.querySelector(".week-total p");
 
 if (weekTotalElement) {
