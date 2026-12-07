@@ -4,8 +4,9 @@ const drinks = {
     "drink-one": "Budweiser",
     "drink-two": "Shandy",
     "drink-three": "Guinness",
-    "drink-four": "Thatchers",
-    "drink-fife": "Hawkstone"
+    "drink-four": "Jack & Coke",
+    "drink-fife": "Hawkstone",
+    "drink-six": "Gin & Tonic"
 };
 
 const days = document.querySelectorAll(".day");
