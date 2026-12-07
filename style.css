@@ -1,6 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@1..144,1..1000&family=Momo+Trust+Display&display=swap');
+
 :root {
-    --ff-primary: "Onest", serif;
-    --ff-accent: "Zain", sans-serif;
+    --ff-primary: "Google Sans Flex", serif;
+    --ff-accent: "Momo Trust Display", sans-serif;
 
     --fs-300: 1rem;
     --fs-400: 1.5rem;
