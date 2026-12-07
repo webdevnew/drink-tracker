@@ -113,10 +113,10 @@ main.home {
 }
 
 .day.active {
-    border-color: var(clr-purple-200);
+    border-color: var(--clr-purple-200);
 
     h2 {
-        color: var(clr-purple-700);
+        color: var(--clr-purple-700);
     }
 }
 
