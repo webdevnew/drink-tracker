@@ -9,7 +9,8 @@ const drinks = {
     "drink-six": "Gin & Tonic",
     "drink-seven": "Corona & Grenadine",
     "drink-eight": "Thatchers",
-    "drink-nine": "Corona Sunrise"
+    "drink-nine": "Corona Sunrise",
+    "drink-ten": "Corona"
 };
 
 const days = document.querySelectorAll(".day");
